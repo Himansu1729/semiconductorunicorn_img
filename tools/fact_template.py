@@ -283,7 +283,7 @@ def scene_wafer(img, notes):
     circle_frame(img, content)
     callouts(img, notes, "A silicon wafer is cut into hundreds of chips.", "", "")
     note(img, 100, 930, notes.get("hero", "Each square is\none chip"), -4, 30, WHITE, "center")
-    arrow(img, [(250, 940), (360, 880), (470, 840)], WHITE, 3)
+    arrow(img, notes.get("arrow", [(250, 940), (400, 885), (622, 872)]), WHITE, 3)
 
 
 def scene_mirror(img, notes):

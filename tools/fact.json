@@ -1,39 +1,27 @@
 {
- "num": 114,
- "line1": "~10%",
- "line2": "BIGGER.",
- "line3": "WHEN SILICON FREEZES.",
- "body": "Like water, silicon expands as it turns solid. That makes it less dense than its own 1414 °C melt, so a solid chunk floats, like ice in water.",
- "highlight": "less dense",
+ "num": 129,
+ "line1": "8 TRILLION",
+ "line2": "TRANSISTORS.",
+ "line3": "EVERY SECOND IN 2014.",
+ "body": "That was the average pace in chip fabs: about 250 billion billion transistors in one year, more than in all the years before 2011 combined.",
+ "highlight": "250 billion billion",
  "benefits": [
-  "CRYSTAL\nGROWTH",
-  "INGOT\nCASTING",
-  "CRUCIBLE\nDESIGN"
+  "HIGH-VOLUME\nFABS",
+  "DENSER\nCHIPS",
+  "CHEAPER\nTRANSISTORS"
  ],
  "bottom": [
-  [
-   "chip",
-   "SILICON\nWAFERS"
-  ],
-  [
-   "bolt",
-   "SOLAR\nCELLS"
-  ],
-  [
-   "gauge",
-   "DENSITY\nPHYSICS"
-  ],
-  [
-   "ai",
-   "AI\nCHIPS"
-  ]
+  ["ai", "AI\nCHIPS"],
+  ["phone", "SMART-\nPHONES"],
+  ["server", "DATA\nCENTERS"],
+  ["laptop", "LAPTOPS"]
  ],
- "scene": "float",
+ "scene": "wafer",
  "scene_notes": {
-  "caption": "Solid silicon floats on molten silicon.",
-  "hero": "A chunk of\nsolid silicon",
-  "flash": "Trapped melt can crack\nthe solid around it"
+  "caption": "Transistors are built in huge batches on wafers.",
+  "hero": "Each square is\none chip",
+  "flash": "2.5 × 10²⁰ in 2014\n(VLSI Research)"
  },
- "tagline": "SOLID ON TOP.\nLIQUID BELOW.",
- "file": "fact_silicon_floats.png"
+ "tagline": "TINY SWITCHES.\nHUGE NUMBERS.",
+ "file": "fact_transistors_per_second.png"
 }
