@@ -1,14 +1,14 @@
 {
- "num": 129,
- "line1": "8 TRILLION",
- "line2": "TRANSISTORS.",
- "line3": "EVERY SECOND IN 2014.",
- "body": "That was the average pace in chip fabs: about 250 billion billion transistors in one year, more than in all the years before 2011 combined.",
- "highlight": "250 billion billion",
+ "num": 130,
+ "line1": "~100 KM",
+ "line2": "OF WIRING.",
+ "line3": "IN A FINGERNAIL CHIP.",
+ "body": "A leading-edge processor can hide more than 96 km (60 miles) of tiny wires, stacked in layers above its transistors to carry signals and power.",
+ "highlight": "96 km (60 miles)",
  "benefits": [
-  "HIGH-VOLUME\nFABS",
-  "DENSER\nCHIPS",
-  "CHEAPER\nTRANSISTORS"
+  "SIGNAL\nROUTING",
+  "POWER\nDELIVERY",
+  "STACKED\nMETAL LAYERS"
  ],
  "bottom": [
   ["ai", "AI\nCHIPS"],
@@ -16,12 +16,12 @@
   ["server", "DATA\nCENTERS"],
   ["laptop", "LAPTOPS"]
  ],
- "scene": "wafer",
+ "scene": "wires",
  "scene_notes": {
-  "caption": "Transistors are built in huge batches on wafers.",
-  "hero": "Each square is\none chip",
-  "flash": "2.5 × 10²⁰ in 2014\n(VLSI Research)"
+  "caption": "Simplified side view: layers of wires over transistors.",
+  "hero": "A chip the size\nof a fingernail",
+  "flash": "TSMC: today's chips can\ntop 100 km of copper"
  },
- "tagline": "TINY SWITCHES.\nHUGE NUMBERS.",
- "file": "fact_transistors_per_second.png"
+ "tagline": "TINY CHIP.\nLONG WIRES.",
+ "file": "fact_chip_wiring_100km.png"
 }

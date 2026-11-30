@@ -3,7 +3,7 @@
 Usage (from tools/):  OUT_DIR=./out python3 -I fact_template.py fact.json
 fact.json keys: (no number is shown; num only seeds the background) num, line1 (cyan), line2 (white), line3 (purple), body, highlight,
   benefits[3] (2-line labels, '\n' separated), bottom[4] ([icon, label]), scene
-  (euv|chip|wafer|mirror|bounce|whisker|float), scene_notes{...}, tagline (2 lines '\n'), file (output name)
+  (euv|chip|wafer|mirror|bounce|whisker|float|wires), scene_notes{...}, tagline (2 lines '\n'), file (output name)
 """
 import sys, json, math, random
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
@@ -488,7 +488,63 @@ def scene_float(img, notes):
     callouts(img, notes, "Solid silicon floats on its own melt.", "", "")
 
 
-SCENES = {"float": scene_float, "whisker": scene_whisker, "bounce": scene_bounce, "euv": scene_euv, "chip": scene_chip, "wafer": scene_wafer, "mirror": scene_mirror}
+def scene_wires(img, notes):
+    """Cross-section of a chip: transistors at the bottom, metal wiring layers stacked above."""
+    cx, cy, r = CIRC
+    hx, hy = 250, 905
+    cone(img, hx + 50, hy)
+
+    def content(inner):
+        d = ImageDraw.Draw(inner)
+        base = cy + 92
+        # silicon with a row of tiny transistors
+        d.rectangle([P(cx - r), P(base), P(cx + r), P(cy + r)], fill=(55, 68, 112, 255))
+        d.line([(P(cx - r), P(base)), (P(cx + r), P(base))], fill=(220, 230, 255, 255), width=P(2))
+        for x in range(cx - 176, cx + 177, 32):
+            d.rounded_rectangle([P(x - 8), P(base - 13), P(x + 8), P(base + 3)], radius=P(3), fill=CYAN + (255,))
+        # wiring layers, thin and dense near the bottom, wide and sparse at the top
+        layers = ((base - 30, 8, 24), (base - 50, 9, 30), (base - 73, 11, 40), (base - 100, 14, 54),
+                  (base - 133, 18, 76), (base - 175, 26, 112))
+        rnd = random.Random(21)
+        below = base - 13
+        for i, (y, h, step) in enumerate(layers):
+            col = (190, 130, 255) if i % 2 else (110, 200, 255)
+            xs = list(range(cx - 224 + (i * 11) % step, cx + 224, step))
+            for x in xs:  # vias down to the layer below
+                d.rectangle([P(x - 2), P(y), P(x + 2), P(below)], fill=(205, 218, 245, 190))
+            if i % 2:  # long wires seen from the side
+                x = cx - r
+                while x < cx + r:
+                    ln = rnd.randint(step, step * 3)
+                    d.rounded_rectangle([P(x), P(y - h / 2), P(x + ln - 10), P(y + h / 2)], radius=P(3), fill=col + (255,))
+                    x += ln
+            else:  # wires seen end-on
+                for x in xs:
+                    w = step * 0.32
+                    d.rounded_rectangle([P(x - w), P(y - h / 2), P(x + w), P(y + h / 2)], radius=P(3), fill=col + (255,))
+            below = y
+        f = F("Inter-SemiBold.otf", 23)
+        for t, yy, col in ((notes.get("top", "Wiring layers"), cy - 142, WHITE),
+                           (notes.get("low", "Transistors"), base + 18, CYAN)):
+            tw = f.getlength(t) / S
+            d.text((P(cx - tw / 2), P(yy)), t, font=f, fill=col)
+
+    circle_frame(img, content)
+    glow(img, hx, hy, 90, CYAN, 70)
+    d = ImageDraw.Draw(img)
+    rrect(img, (hx - 46, hy - 46, hx + 46, hy + 46), 10, fill=(24, 30, 60), alpha=255, outline=CYAN + (255,), width=3)
+    rrect(img, (hx - 26, hy - 26, hx + 26, hy + 26), 6, fill=(40, 50, 100), alpha=255, outline=VIOLET + (255,), width=2)
+    d = ImageDraw.Draw(img)
+    for i in range(-3, 4):
+        for s in (-1, 1):
+            d.line([(P(hx + i * 12), P(hy + s * 46)), (P(hx + i * 12), P(hy + s * 60))], fill=CYAN, width=P(3))
+            d.line([(P(hx + s * 46), P(hy + i * 12)), (P(hx + s * 60), P(hy + i * 12))], fill=CYAN, width=P(3))
+    note(img, 62, 1000, notes.get("hero", "A chip the size\nof a fingernail"), -4, 29, WHITE, "center")
+    arrow(img, [(185, 1010), (215, 975), (232, 965)], WHITE, 3)
+    callouts(img, notes, "Simplified side view: layers of wires over transistors.", "", "")
+
+
+SCENES = {"wires": scene_wires, "float": scene_float, "whisker": scene_whisker, "bounce": scene_bounce, "euv": scene_euv, "chip": scene_chip, "wafer": scene_wafer, "mirror": scene_mirror}
 
 
 def build(fact):
