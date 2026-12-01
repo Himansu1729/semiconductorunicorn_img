@@ -1,27 +1,39 @@
 {
- "num": 130,
- "line1": "~100 KM",
- "line2": "OF WIRING.",
- "line3": "IN A FINGERNAIL CHIP.",
- "body": "A leading-edge processor can hide more than 96 km (60 miles) of tiny wires, stacked in layers above its transistors to carry signals and power.",
- "highlight": "96 km (60 miles)",
+ "num": 131,
+ "line1": "2.9 zJ",
+ "line2": "PER BIT.",
+ "line3": "THE COST OF FORGETTING.",
+ "body": "At room temperature, erasing one bit must release about 2.9 zeptojoules of heat at the very least. This floor, Landauer's limit, is set by temperature, not your process node.",
+ "highlight": "2.9 zeptojoules",
  "benefits": [
-  "SIGNAL\nROUTING",
-  "POWER\nDELIVERY",
-  "STACKED\nMETAL LAYERS"
+  "SET BY\nTEMPERATURE",
+  "RELEASED\nAS HEAT",
+  "PREDICTED\nIN 1961"
  ],
  "bottom": [
-  ["ai", "AI\nCHIPS"],
-  ["phone", "SMART-\nPHONES"],
-  ["server", "DATA\nCENTERS"],
-  ["laptop", "LAPTOPS"]
+  [
+   "ai",
+   "AI\nCHIPS"
+  ],
+  [
+   "server",
+   "DATA\nCENTERS"
+  ],
+  [
+   "battery",
+   "BATTERY\nDEVICES"
+  ],
+  [
+   "chip",
+   "LOGIC\nDESIGN"
+  ]
  ],
- "scene": "wires",
+ "scene": "erase",
  "scene_notes": {
-  "caption": "Simplified side view: layers of wires over transistors.",
-  "hero": "A chip the size\nof a fingernail",
-  "flash": "TSMC: today's chips can\ntop 100 km of copper"
+  "caption": "Reset: a bit goes in as 0 or 1 and always comes out 0.",
+  "hero": "One bit of\ninformation",
+  "flash": "Lab tests in 2012 and\n2016 came close to it"
  },
- "tagline": "TINY CHIP.\nLONG WIRES.",
- "file": "fact_chip_wiring_100km.png"
+ "tagline": "FORGET A BIT.\nPAY IN HEAT.",
+ "file": "fact_landauer_limit.png"
 }

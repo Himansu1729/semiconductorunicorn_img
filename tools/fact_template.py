@@ -3,7 +3,7 @@
 Usage (from tools/):  OUT_DIR=./out python3 -I fact_template.py fact.json
 fact.json keys: (no number is shown; num only seeds the background) num, line1 (cyan), line2 (white), line3 (purple), body, highlight,
   benefits[3] (2-line labels, '\n' separated), bottom[4] ([icon, label]), scene
-  (euv|chip|wafer|mirror|bounce|whisker|float|wires), scene_notes{...}, tagline (2 lines '\n'), file (output name)
+  (euv|chip|wafer|mirror|bounce|whisker|float|wires|erase), scene_notes{...}, tagline (2 lines '\n'), file (output name)
 """
 import sys, json, math, random
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
@@ -544,7 +544,67 @@ def scene_wires(img, notes):
     callouts(img, notes, "Simplified side view: layers of wires over transistors.", "", "")
 
 
-SCENES = {"wires": scene_wires, "float": scene_float, "whisker": scene_whisker, "bounce": scene_bounce, "euv": scene_euv, "chip": scene_chip, "wafer": scene_wafer, "mirror": scene_mirror}
+def scene_erase(img, notes):
+    """One bit as a double well: resetting pushes the state into the 0 well and releases heat."""
+    cx, cy, r = CIRC
+    hx, hy = 250, 905
+    cone(img, hx + 50, hy)
+
+    def content(inner):
+        d = ImageDraw.Draw(inner)
+        for g in range(-8, 9):
+            d.line([(P(cx + g * 40), P(cy - r)), (P(cx + g * 40), P(cy + r))], fill=(30, 44, 90, 90), width=P(1))
+            d.line([(P(cx - r), P(cy + g * 40)), (P(cx + r), P(cy + g * 40))], fill=(30, 44, 90, 90), width=P(1))
+        base = cy + 62
+        # double-well energy curve: two valleys with a barrier between them
+        wy = lambda xx: base - 78 * ((xx / 98.0) ** 2 - 1) ** 2
+        pts = [(cx + xx, wy(xx)) for xx in range(-160, 161, 2)]
+        d.line([(P(a), P(b)) for a, b in pts], fill=(205, 218, 245, 255), width=P(5), joint="curve")
+        for x, filled in ((cx + 98, False), (cx - 98, True)):
+            y = base - 21
+            if filled:
+                halo = Image.new("RGBA", inner.size, (0, 0, 0, 0))
+                ImageDraw.Draw(halo).ellipse([P(x - 38), P(y - 38), P(x + 38), P(y + 38)], fill=CYAN + (170,))
+                inner.alpha_composite(halo.filter(ImageFilter.GaussianBlur(P(14))))
+                d = ImageDraw.Draw(inner)
+            d.ellipse([P(x - 18), P(y - 18), P(x + 18), P(y + 18)],
+                      fill=CYAN + (255,) if filled else (14, 20, 46, 255),
+                      outline=(255, 255, 255, 255) if filled else VIOLET + (255,), width=P(3))
+        # dashed hop from the 1 well over the barrier into the 0 well
+        arc = [(cx + 98 - 196 * t, base - 46 - 62 * math.sin(math.pi * t)) for t in (i / 40 for i in range(41))]
+        for i in range(0, 39, 4):
+            d.line([(P(a), P(b)) for a, b in arc[i:i + 3]], fill=WHITE + (255,), width=P(3))
+        (x0, y0), (x1, y1) = arc[-3], arc[-1]
+        a = math.atan2(y1 - y0, x1 - x0)
+        d.polygon([(P(x1 + 6 * math.cos(a)), P(y1 + 6 * math.sin(a))),
+                   (P(x1 - 12 * math.cos(a - 0.55)), P(y1 - 12 * math.sin(a - 0.55))),
+                   (P(x1 - 12 * math.cos(a + 0.55)), P(y1 - 12 * math.sin(a + 0.55)))], fill=WHITE + (255,))
+        # wavy heat lines leaving the bit
+        for k in (-34, 0, 34):
+            wave = [(cx + k + 7 * math.sin(i * 0.42), cy - 66 - i * 2) for i in range(31)]
+            d.line([(P(a), P(b)) for a, b in wave], fill=VIOLET + (255,), width=P(4), joint="curve")
+        f = F("Inter-SemiBold.otf", 23)
+        for t, x, yy, col in ((notes.get("top", "Heat out"), cx, cy - 164, WHITE),
+                              (notes.get("left", "State 0"), cx - 98, base + 24, CYAN),
+                              (notes.get("right", "State 1"), cx + 98, base + 24, VIOLET),
+                              (notes.get("low", "One-bit memory"), cx, base + 74, (200, 215, 245))):
+            tw = f.getlength(t) / S
+            d.text((P(x - tw / 2), P(yy)), t, font=f, fill=col)
+
+    circle_frame(img, content)
+    # hero: a single memory cell holding one bit
+    glow(img, hx, hy, 90, CYAN, 70)
+    d = ImageDraw.Draw(img)
+    rrect(img, (hx - 48, hy - 48, hx + 48, hy + 48), 12, fill=(24, 30, 60), alpha=255, outline=CYAN + (255,), width=3)
+    d = ImageDraw.Draw(img)
+    f = F("Inter-ExtraBold.otf", 58)
+    d.text((P(hx) - f.getlength("1") / 2, P(hy - 36)), "1", font=f, fill=WHITE)
+    note(img, 62, 1000, notes.get("hero", "One bit of\ninformation"), -4, 29, WHITE, "center")
+    arrow(img, [(185, 1010), (215, 975), (232, 965)], WHITE, 3)
+    callouts(img, notes, "Reset a bit: whether it held 0 or 1, it ends up as 0.", "", "")
+
+
+SCENES = {"erase": scene_erase, "wires": scene_wires, "float": scene_float, "whisker": scene_whisker, "bounce": scene_bounce, "euv": scene_euv, "chip": scene_chip, "wafer": scene_wafer, "mirror": scene_mirror}
 
 
 def build(fact):
