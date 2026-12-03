@@ -3,7 +3,7 @@
 Usage (from tools/):  OUT_DIR=./out python3 -I fact_template.py fact.json
 fact.json keys: (no number is shown; num only seeds the background) num, line1 (cyan), line2 (white), line3 (purple), body, highlight,
   benefits[3] (2-line labels, '\n' separated), bottom[4] ([icon, label]), scene
-  (euv|chip|wafer|mirror|bounce|whisker|float|wires|erase), scene_notes{...}, tagline (2 lines '\n'), file (output name)
+  (euv|chip|wafer|mirror|bounce|whisker|float|wires|erase|lattice), scene_notes{...}, tagline (2 lines '\n'), file (output name)
 """
 import sys, json, math, random
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
@@ -604,7 +604,50 @@ def scene_erase(img, notes):
     callouts(img, notes, "Reset a bit: whether it held 0 or 1, it ends up as 0.", "", "")
 
 
-SCENES = {"erase": scene_erase, "wires": scene_wires, "float": scene_float, "whisker": scene_whisker, "bounce": scene_bounce, "euv": scene_euv, "chip": scene_chip, "wafer": scene_wafer, "mirror": scene_mirror}
+def scene_lattice(img, notes):
+    """Silicon lattice with bonded atoms and a single free electron."""
+    cx, cy, r = CIRC
+    hx, hy = 250, 905
+    cone(img, hx + 50, hy)
+
+    def content(inner):
+        d = ImageDraw.Draw(inner)
+        pos = [(cx + i * 62, cy - 12 + j * 62) for i in range(-4, 5) for j in range(-4, 5)]
+        for x, y in pos:
+            for dx, dy in ((62, 0), (0, 62)):
+                d.line([(P(x), P(y)), (P(x + dx), P(y + dy))], fill=(70, 95, 175, 255), width=P(4))
+        for x, y in pos:
+            d.ellipse([P(x - 13), P(y - 13), P(x + 13), P(y + 13)], fill=(40, 52, 105, 255),
+                      outline=(170, 190, 235, 255), width=P(3))
+        ex, ey = cx + 31, cy - 43
+        halo = Image.new("RGBA", inner.size, (0, 0, 0, 0))
+        ImageDraw.Draw(halo).ellipse([P(ex - 36), P(ey - 36), P(ex + 36), P(ey + 36)], fill=CYAN + (200,))
+        inner.alpha_composite(halo.filter(ImageFilter.GaussianBlur(P(13))))
+        d = ImageDraw.Draw(inner)
+        for k, a in ((3, 70), (2, 120), (1, 180)):
+            tx, ty = ex - k * 22, ey + k * 7
+            d.ellipse([P(tx - 5), P(ty - 5), P(tx + 5), P(ty + 5)], fill=CYAN + (a,))
+        d.ellipse([P(ex - 11), P(ey - 11), P(ex + 11), P(ey + 11)], fill=CYAN + (255,), outline=(255, 255, 255, 255), width=P(3))
+        f = F("Inter-SemiBold.otf", 22)
+        for t, yy, col in ((notes.get("top", "Free electron"), cy - 160, CYAN),
+                           (notes.get("low", "Silicon lattice"), cy + 140, WHITE)):
+            tw = f.getlength(t) / S
+            d.rounded_rectangle([P(cx - tw / 2 - 12), P(yy - 6), P(cx + tw / 2 + 12), P(yy + 33)], radius=P(8), fill=(6, 10, 28, 235))
+            d.text((P(cx - tw / 2), P(yy)), t, font=f, fill=col)
+
+    circle_frame(img, content)
+    # hero: a pure silicon crystal block
+    glow(img, hx, hy, 90, CYAN, 70)
+    rrect(img, (hx - 48, hy - 48, hx + 48, hy + 48), 12, fill=(24, 30, 60), alpha=255, outline=CYAN + (255,), width=3)
+    d = ImageDraw.Draw(img)
+    f = F("Inter-ExtraBold.otf", 50)
+    d.text((P(hx) - f.getlength("Si") / 2, P(hy - 32)), "Si", font=f, fill=WHITE)
+    note(img, 62, 1000, notes.get("hero", "Pure silicon\nat 300 K"), -4, 29, WHITE, "center")
+    arrow(img, [(185, 1010), (215, 975), (232, 965)], WHITE, 3)
+    callouts(img, notes, "Heat shakes a few electrons loose from their bonds.", "", "")
+
+
+SCENES = {"lattice": scene_lattice, "erase": scene_erase, "wires": scene_wires, "float": scene_float, "whisker": scene_whisker, "bounce": scene_bounce, "euv": scene_euv, "chip": scene_chip, "wafer": scene_wafer, "mirror": scene_mirror}
 
 
 def build(fact):

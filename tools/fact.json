@@ -1,14 +1,37 @@
 {
- "num": 132,
- "line1": "$475M",
- "line2": "FROM A TABLE.",
- "line3": "THE PENTIUM DIVIDE BUG",
- "body": "In 1994 the Pentium's divider used a lookup table of 2,048 cells. A few cells were left empty, so rare divisions came out slightly wrong. The recall cost Intel $475 million.",
- "highlight": "$475 million",
- "benefits": ["FOUND IN\n1994", "ONE IN 9 BILLION\nDIVISIONS", "INTEL'S FIRST\nBIG RECALL"],
- "bottom": [["laptop","PCs"],["chip","LOGIC\nDESIGN"],["gauge","VERIFICATION"],["bolt","TESTING"]],
- "scene": "chip",
- "scene_notes": {"caption":"The divider reads its answers from a lookup table of 2,048 cells.","hero":"A Pentium\ndivider","flash":"A few empty cells broke\nrare divisions","scale":""},
- "tagline": "TEST EVERY CELL.\nTRUST NO TABLE.",
- "file": "fact_pentium_fdiv.png"
+ "num": 55,
+ "line1": "5 TRILLION",
+ "line2": "ATOMS.",
+ "line3": "ONE FREE ELECTRON.",
+ "body": "In pure silicon at room temperature, there is only about one free electron for every 5 trillion atoms. Doping is how chip makers change that.",
+ "highlight": "5 trillion atoms",
+ "benefits": [
+  "PURE SILICON\nAT 300 K",
+  "FREED BY\nHEAT",
+  "BOOSTED BY\nDOPING"
+ ],
+ "bottom": [
+  [
+   "ai",
+   "AI\nCHIPS"
+  ],
+  [
+   "phone",
+   "SMART-\nPHONES"
+  ],
+  [
+   "bolt",
+   "POWER\nDEVICES"
+  ],
+  [
+   "camera",
+   "IMAGE\nSENSORS"
+  ]
+ ],
+ "scene": "lattice",
+ "scene_notes": {
+  "flash": "1 donor per million atoms:\n5 million x the electrons"
+ },
+ "tagline": "ADD A FEW ATOMS.\nCHANGE EVERYTHING.",
+ "file": "fact_silicon_free_electrons.png"
 }
