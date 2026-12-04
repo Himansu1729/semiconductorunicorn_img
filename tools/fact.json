@@ -1,37 +1,18 @@
 {
- "num": 55,
- "line1": "5 TRILLION",
- "line2": "ATOMS.",
- "line3": "ONE FREE ELECTRON.",
- "body": "In pure silicon at room temperature, there is only about one free electron for every 5 trillion atoms. Doping is how chip makers change that.",
- "highlight": "5 trillion atoms",
- "benefits": [
-  "PURE SILICON\nAT 300 K",
-  "FREED BY\nHEAT",
-  "BOOSTED BY\nDOPING"
- ],
- "bottom": [
-  [
-   "ai",
-   "AI\nCHIPS"
-  ],
-  [
-   "phone",
-   "SMART-\nPHONES"
-  ],
-  [
-   "bolt",
-   "POWER\nDEVICES"
-  ],
-  [
-   "camera",
-   "IMAGE\nSENSORS"
-  ]
- ],
- "scene": "lattice",
+ "num": 56,
+ "line1": "UP TO 7 g",
+ "line2": "IN A FAB.",
+ "line3": "THE WAFER TABLE.",
+ "body": "Inside ASML lithography machines, magnetically levitating wafer tables accelerate at up to 7 g. Sensors check their position about 20,000 times per second.",
+ "highlight": "up to 7 g",
+ "benefits": ["MAGNETIC\nLEVITATION", "FAST\nMOTION", "PRECISE\nCHIP PRINTING"],
+ "bottom": [["ai","AI\nCHIPS"],["phone","SMART-\nPHONES"],["server","DATA\nCENTERS"],["laptop","LAPTOPS"]],
+ "scene": "wafer",
  "scene_notes": {
-  "flash": "1 donor per million atoms:\n5 million x the electrons"
+  "caption": "Position sensors are accurate to about 60 picometers.",
+  "hero": "A wafer rides\non the table",
+  "flash": "At 7 g: 0 to 100 km/h\nin about 0.4 seconds"
  },
- "tagline": "ADD A FEW ATOMS.\nCHANGE EVERYTHING.",
- "file": "fact_silicon_free_electrons.png"
+ "tagline": "MOVE FAST.\nPRINT PRECISELY.",
+ "file": "fact_wafer_stage_7g.png"
 }
