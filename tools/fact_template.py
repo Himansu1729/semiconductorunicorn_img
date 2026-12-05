@@ -620,14 +620,20 @@ def scene_lattice(img, notes):
             d.ellipse([P(x - 13), P(y - 13), P(x + 13), P(y + 13)], fill=(40, 52, 105, 255),
                       outline=(170, 190, 235, 255), width=P(3))
         ex, ey = cx + 31, cy - 43
+        heat = notes.get("heat")  # heat ripples instead of a free electron
         halo = Image.new("RGBA", inner.size, (0, 0, 0, 0))
-        ImageDraw.Draw(halo).ellipse([P(ex - 36), P(ey - 36), P(ex + 36), P(ey + 36)], fill=CYAN + (200,))
+        ImageDraw.Draw(halo).ellipse([P(ex - 36), P(ey - 36), P(ex + 36), P(ey + 36)], fill=CYAN + (0 if heat else 200,))
         inner.alpha_composite(halo.filter(ImageFilter.GaussianBlur(P(13))))
         d = ImageDraw.Draw(inner)
-        for k, a in ((3, 70), (2, 120), (1, 180)):
+        if heat:
+            for k in (-62, 0, 62):
+                wave = [(P(cx - 150 + i * 5), P(cy - 12 + k + 9 * math.sin(i * 0.55))) for i in range(61)]
+                d.line(wave, fill=VIOLET + (255,), width=P(4), joint="curve")
+        for k, a in (() if heat else ((3, 70), (2, 120), (1, 180))):
             tx, ty = ex - k * 22, ey + k * 7
             d.ellipse([P(tx - 5), P(ty - 5), P(tx + 5), P(ty + 5)], fill=CYAN + (a,))
-        d.ellipse([P(ex - 11), P(ey - 11), P(ex + 11), P(ey + 11)], fill=CYAN + (255,), outline=(255, 255, 255, 255), width=P(3))
+        if not heat:
+            d.ellipse([P(ex - 11), P(ey - 11), P(ex + 11), P(ey + 11)], fill=CYAN + (255,), outline=(255, 255, 255, 255), width=P(3))
         f = F("Inter-SemiBold.otf", 22)
         for t, yy, col in ((notes.get("top", "Free electron"), cy - 160, CYAN),
                            (notes.get("low", "Silicon lattice"), cy + 140, WHITE)):
@@ -636,12 +642,12 @@ def scene_lattice(img, notes):
             d.text((P(cx - tw / 2), P(yy)), t, font=f, fill=col)
 
     circle_frame(img, content)
-    # hero: a pure silicon crystal block
+    # hero: a pure crystal block
     glow(img, hx, hy, 90, CYAN, 70)
     rrect(img, (hx - 48, hy - 48, hx + 48, hy + 48), 12, fill=(24, 30, 60), alpha=255, outline=CYAN + (255,), width=3)
     d = ImageDraw.Draw(img)
     f = F("Inter-ExtraBold.otf", 50)
-    d.text((P(hx) - f.getlength("Si") / 2, P(hy - 32)), "Si", font=f, fill=WHITE)
+    d.text((P(hx) - f.getlength(notes.get("symbol", "Si")) / 2, P(hy - 32)), notes.get("symbol", "Si"), font=f, fill=WHITE)
     note(img, 62, 1000, notes.get("hero", "Pure silicon\nat 300 K"), -4, 29, WHITE, "center")
     arrow(img, [(185, 1010), (215, 975), (232, 965)], WHITE, 3)
     callouts(img, notes, "Heat shakes a few electrons loose from their bonds.", "", "")

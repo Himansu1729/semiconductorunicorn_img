@@ -1,18 +1,21 @@
 {
- "num": 56,
- "line1": "UP TO 7 g",
- "line2": "IN A FAB.",
- "line3": "THE WAFER TABLE.",
- "body": "Inside ASML lithography machines, magnetically levitating wafer tables accelerate at up to 7 g. Sensors check their position about 20,000 times per second.",
- "highlight": "up to 7 g",
- "benefits": ["MAGNETIC\nLEVITATION", "FAST\nMOTION", "PRECISE\nCHIP PRINTING"],
- "bottom": [["ai","AI\nCHIPS"],["phone","SMART-\nPHONES"],["server","DATA\nCENTERS"],["laptop","LAPTOPS"]],
- "scene": "wafer",
+ "num": 57,
+ "line1": "5x COPPER",
+ "line2": "IT'S DIAMOND.",
+ "line3": "A HEAT CHAMPION.",
+ "body": "Diamond can conduct heat about five times better than copper, yet it does not conduct electricity. That makes it a prized heat spreader for hot chips.",
+ "highlight": "five times better",
+ "benefits": ["SPREADS\nHEAT", "ELECTRICAL\nINSULATOR", "COOLS HOT\nCHIPS"],
+ "bottom": [["ai","AI\nCHIPS"],["server","DATA\nCENTERS"],["wave","RF\nRADIOS"],["bolt","POWER\nLASERS"]],
+ "scene": "lattice",
  "scene_notes": {
-  "caption": "Position sensors are accurate to about 60 picometers.",
-  "hero": "A wafer rides\non the table",
-  "flash": "At 7 g: 0 to 100 km/h\nin about 0.4 seconds"
+  "heat": true,
+  "symbol": "C",
+  "top": "Heat moves as vibrations",
+  "low": "Diamond: carbon lattice",
+  "hero": "Synthetic\ndiamond",
+  "caption": "Diamond: up to about 2,200 W/mK. Copper: about 400."
  },
- "tagline": "MOVE FAST.\nPRINT PRECISELY.",
- "file": "fact_wafer_stage_7g.png"
+ "tagline": "HARD ROCK.\nCOOL CHIPS.",
+ "file": "fact_diamond_heat_spreader.png"
 }
