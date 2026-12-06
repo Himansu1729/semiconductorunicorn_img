@@ -1,21 +1,19 @@
 {
- "num": 57,
- "line1": "5x COPPER",
- "line2": "IT'S DIAMOND.",
- "line3": "A HEAT CHAMPION.",
- "body": "Diamond can conduct heat about five times better than copper, yet it does not conduct electricity. That makes it a prized heat spreader for hot chips.",
- "highlight": "five times better",
- "benefits": ["SPREADS\nHEAT", "ELECTRICAL\nINSULATOR", "COOLS HOT\nCHIPS"],
- "bottom": [["ai","AI\nCHIPS"],["server","DATA\nCENTERS"],["wave","RF\nRADIOS"],["bolt","POWER\nLASERS"]],
- "scene": "lattice",
+ "num": 83,
+ "line1": "16 LEVELS",
+ "line2": "IN ONE CELL.",
+ "line3": "4 BITS PER CELL.",
+ "body": "A QLC flash cell stores 4 bits in a single transistor by telling apart 16 distinct charge levels. Each extra bit doubles the levels the chip must read, so margins shrink fast.",
+ "highlight": "16 distinct charge levels",
+ "benefits": ["MORE BITS\nPER CELL", "2^N\nLEVELS", "DENSER\nSSDS"],
+ "bottom": [["laptop","LAPTOPS"],["phone","PHONES"],["server","DATA\nCENTERS"],["chip","NAND\nFLASH"]],
+ "scene": "chip",
  "scene_notes": {
-  "heat": true,
-  "symbol": "C",
-  "top": "Heat moves as vibrations",
-  "low": "Diamond: carbon lattice",
-  "hero": "Synthetic\ndiamond",
-  "caption": "Diamond: up to about 2,200 W/mK. Copper: about 400."
+  "caption": "1 bit = 2 levels.\n4 bits = 16 levels.",
+  "hero": "One flash\ntransistor",
+  "flash": "2, 4, 8, 16 levels",
+  "scale": "QLC cell"
  },
- "tagline": "HARD ROCK.\nCOOL CHIPS.",
- "file": "fact_diamond_heat_spreader.png"
+ "tagline": "MORE BITS.\nTIGHTER MARGINS.",
+ "file": "fact_qlc_16_levels.png"
 }
