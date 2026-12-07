@@ -1,19 +1,20 @@
 {
- "num": 83,
- "line1": "16 LEVELS",
- "line2": "IN ONE CELL.",
- "line3": "4 BITS PER CELL.",
- "body": "A QLC flash cell stores 4 bits in a single transistor by telling apart 16 distinct charge levels. Each extra bit doubles the levels the chip must read, so margins shrink fast.",
- "highlight": "16 distinct charge levels",
- "benefits": ["MORE BITS\nPER CELL", "2^N\nLEVELS", "DENSER\nSSDS"],
- "bottom": [["laptop","LAPTOPS"],["phone","PHONES"],["server","DATA\nCENTERS"],["chip","NAND\nFLASH"]],
+ "num": 91,
+ "line1": "99.999%",
+ "line2": "PURE QUARTZ.",
+ "line3": "FROM ONE NC AREA.",
+ "body": "Silicon ingots grow in single-use quartz crucibles holding melt above 1,400°C. Much of the world's high-purity quartz for them comes from the Spruce Pine area of North Carolina.",
+ "highlight": "above 1,400°C",
+ "benefits": ["NO IMPURITIES\nIN THE MELT", "SINGLE-USE\nCRUCIBLES", "FEW SOURCES\nWORLDWIDE"],
+ "bottom": [["laptop","LAPTOPS"],["phone","PHONES"],["server","DATA\nCENTERS"],["chip","SILICON\nWAFERS"]],
  "scene": "chip",
  "scene_notes": {
-  "caption": "1 bit = 2 levels.\n4 bits = 16 levels.",
-  "hero": "One flash\ntransistor",
-  "flash": "2, 4, 8, 16 levels",
-  "scale": "QLC cell"
+  "caption": "Impurities in the crucible leach into the molten silicon.",
+  "hero": "A chip made from\nthat silicon",
+  "flash": "melt above 1,400°C",
+  "scale": "99.999% pure",
+  "scale_bg": true
  },
- "tagline": "MORE BITS.\nTIGHTER MARGINS.",
- "file": "fact_qlc_16_levels.png"
+ "tagline": "CHIPS START\nAS PURE QUARTZ.",
+ "file": "fact_spruce_pine_quartz.png"
 }
