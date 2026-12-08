@@ -1,20 +1,19 @@
 {
- "num": 91,
- "line1": "99.999%",
- "line2": "PURE QUARTZ.",
- "line3": "FROM ONE NC AREA.",
- "body": "Silicon ingots grow in single-use quartz crucibles holding melt above 1,400°C. Much of the world's high-purity quartz for them comes from the Spruce Pine area of North Carolina.",
- "highlight": "above 1,400°C",
- "benefits": ["NO IMPURITIES\nIN THE MELT", "SINGLE-USE\nCRUCIBLES", "FEW SOURCES\nWORLDWIDE"],
- "bottom": [["laptop","LAPTOPS"],["phone","PHONES"],["server","DATA\nCENTERS"],["chip","SILICON\nWAFERS"]],
- "scene": "chip",
+ "num": 92,
+ "line1": "1 MILLION",
+ "line2": "AMPS PER CM².",
+ "line3": "INSIDE CHIP WIRES.",
+ "body": "On-chip copper wires can run at this current density. A household wire would melt at about 1/100 of it. Chips shed heat fast, but still risk electromigration.",
+ "highlight": "electromigration",
+ "benefits": ["TINY WIRE\nCROSS-SECTIONS", "SILICON PULLS\nHEAT AWAY", "A KEY CHIP\nSIGN-OFF CHECK"],
+ "bottom": [["ai","AI\nCHIPS"],["phone","PHONES"],["server","DATA\nCENTERS"],["laptop","LAPTOPS"]],
+ "scene": "wires",
  "scene_notes": {
-  "caption": "Impurities in the crucible leach into the molten silicon.",
-  "hero": "A chip made from\nthat silicon",
-  "flash": "melt above 1,400°C",
-  "scale": "99.999% pure",
-  "scale_bg": true
+  "caption": "Electrons push metal atoms along, opening gaps in wires.",
+  "flash": "Electromigration:\na slow wire killer",
+  "hero": "The wiring inside\na single chip",
+  "top": "Metal wires"
  },
- "tagline": "CHIPS START\nAS PURE QUARTZ.",
- "file": "fact_spruce_pine_quartz.png"
+ "tagline": "TINY WIRES.\nHUGE CURRENT.",
+ "file": "fact_electromigration_current_density.png"
 }
