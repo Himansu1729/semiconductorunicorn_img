@@ -1,19 +1,39 @@
 {
- "num": 92,
- "line1": "1 MILLION",
- "line2": "AMPS PER CM².",
- "line3": "INSIDE CHIP WIRES.",
- "body": "On-chip copper wires can run at this current density. A household wire would melt at about 1/100 of it. Chips shed heat fast, but still risk electromigration.",
- "highlight": "electromigration",
- "benefits": ["TINY WIRE\nCROSS-SECTIONS", "SILICON PULLS\nHEAT AWAY", "A KEY CHIP\nSIGN-OFF CHECK"],
- "bottom": [["ai","AI\nCHIPS"],["phone","PHONES"],["server","DATA\nCENTERS"],["laptop","LAPTOPS"]],
- "scene": "wires",
+ "num": 93,
+ "line1": "14x",
+ "line2": "MORE ENERGY",
+ "line3": "PER EUV PHOTON.",
+ "body": "A 13.5 nm EUV photon carries about 92 eV, roughly 14 times a 193 nm photon at 6.4 eV. For the same dose, far fewer photons hit the resist, so randomness shows up as stochastic defects.",
+ "highlight": "stochastic defects",
+ "benefits": [
+  "FEWER PHOTONS\nPER DOSE",
+  "NOISIER TINY\nPATTERNS",
+  "STOCHASTIC\nDEFECT RISK"
+ ],
+ "bottom": [
+  [
+   "ai",
+   "AI\nCHIPS"
+  ],
+  [
+   "phone",
+   "PHONES"
+  ],
+  [
+   "server",
+   "DATA\nCENTERS"
+  ],
+  [
+   "chip",
+   "CPUs"
+  ]
+ ],
+ "scene": "euv",
  "scene_notes": {
-  "caption": "Electrons push metal atoms along, opening gaps in wires.",
-  "flash": "Electromigration:\na slow wire killer",
-  "hero": "The wiring inside\na single chip",
-  "top": "Metal wires"
+  "caption": "Shorter wavelength, more energy per photon: fewer photons.",
+  "flash": "Photon shot noise:\nfewer photons, more chance",
+  "hero": "One EUV photon:\n14x the energy"
  },
- "tagline": "TINY WIRES.\nHUGE CURRENT.",
- "file": "fact_electromigration_current_density.png"
+ "tagline": "FEWER PHOTONS.\nMORE RANDOMNESS.",
+ "file": "fact_euv_photon_energy_14x.png"
 }
