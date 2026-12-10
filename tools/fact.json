@@ -1,39 +1,41 @@
 {
- "num": 93,
- "line1": "14x",
- "line2": "MORE ENERGY",
- "line3": "PER EUV PHOTON.",
- "body": "A 13.5 nm EUV photon carries about 92 eV, roughly 14 times a 193 nm photon at 6.4 eV. For the same dose, far fewer photons hit the resist, so randomness shows up as stochastic defects.",
- "highlight": "stochastic defects",
+ "num": 94,
+ "line1": "1948",
+ "line2": "A STAFF VOTE",
+ "line3": "NAMED THE TRANSISTOR.",
+ "body": "In May 1948, Bell Labs staff voted on a name for their new amplifier. John Pierce's word, transistor, mixing transfer and varistor, beat options like semiconductor triode and iotatron.",
+ "highlight": "iotatron",
  "benefits": [
-  "FEWER PHOTONS\nPER DOSE",
-  "NOISIER TINY\nPATTERNS",
-  "STOCHASTIC\nDEFECT RISK"
+  "BELL LABS\nNAME BALLOT",
+  "PIERCE'S\nWORD WON",
+  "IOTATRON\nREJECTED"
  ],
  "bottom": [
-  [
-   "ai",
-   "AI\nCHIPS"
-  ],
   [
    "phone",
    "PHONES"
   ],
   [
-   "server",
-   "DATA\nCENTERS"
+   "laptop",
+   "LAPTOPS"
+  ],
+  [
+   "ai",
+   "AI\nCHIPS"
   ],
   [
    "chip",
    "CPUs"
   ]
  ],
- "scene": "euv",
+ "scene": "chip",
  "scene_notes": {
-  "caption": "Shorter wavelength, more energy per photon: fewer photons.",
-  "flash": "Photon shot noise:\nfewer photons, more chance",
-  "hero": "One EUV photon:\n14x the energy"
+  "caption": "Named in May 1948, shown to the press on June 30, 1948.",
+  "flash": "It was first called the\nsemiconductor triode",
+  "hero": "Almost called\nan iotatron",
+  "scale": "Billions today",
+  "scale_bg": true
  },
- "tagline": "FEWER PHOTONS.\nMORE RANDOMNESS.",
- "file": "fact_euv_photon_energy_14x.png"
+ "tagline": "ONE STAFF VOTE.\nONE NEW WORD.",
+ "file": "fact_transistor_name_vote.png"
 }
