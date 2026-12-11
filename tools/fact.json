@@ -1,41 +1,20 @@
 {
- "num": 94,
- "line1": "1948",
- "line2": "A STAFF VOTE",
- "line3": "NAMED THE TRANSISTOR.",
- "body": "In May 1948, Bell Labs staff voted on a name for their new amplifier. John Pierce's word, transistor, mixing transfer and varistor, beat options like semiconductor triode and iotatron.",
- "highlight": "iotatron",
- "benefits": [
-  "BELL LABS\nNAME BALLOT",
-  "PIERCE'S\nWORD WON",
-  "IOTATRON\nREJECTED"
- ],
- "bottom": [
-  [
-   "phone",
-   "PHONES"
-  ],
-  [
-   "laptop",
-   "LAPTOPS"
-  ],
-  [
-   "ai",
-   "AI\nCHIPS"
-  ],
-  [
-   "chip",
-   "CPUs"
-  ]
- ],
+ "num": 95,
+ "line1": "CANCER",
+ "line2": "CAME FIRST.",
+ "line3": "THEN CAME SPICE.",
+ "body": "Before SPICE, Berkeley's circuit simulator was called CANCER: Computer Analysis of Nonlinear Circuits, Excluding Radiation. Rewritten so it could be shared freely, it became SPICE in 1973, the root of today's chip simulators.",
+ "highlight": "Excluding Radiation",
+ "benefits": ["UC BERKELEY\nCLASS PROJECT", "FREE TO\nSHARE CODE", "IEEE\nMILESTONE"],
+ "bottom": [["chip", "CHIP\nDESIGN"], ["ai", "AI\nCHIPS"], ["phone", "PHONES"], ["laptop", "LAPTOPS"]],
  "scene": "chip",
  "scene_notes": {
-  "caption": "Named in May 1948, shown to the press on June 30, 1948.",
-  "flash": "It was first called the\nsemiconductor triode",
-  "hero": "Almost called\nan iotatron",
-  "scale": "Billions today",
+  "caption": "SPICE: Simulation Program with Integrated Circuit Emphasis.",
+  "flash": "First described in an\nApril 1973 Berkeley report",
+  "hero": "Chips are\nsimulated first",
+  "scale": "SPICE, 1973",
   "scale_bg": true
  },
- "tagline": "ONE STAFF VOTE.\nONE NEW WORD.",
- "file": "fact_transistor_name_vote.png"
+ "tagline": "SIMULATE FIRST.\nTHEN BUILD.",
+ "file": "fact_spice_was_cancer.png"
 }
