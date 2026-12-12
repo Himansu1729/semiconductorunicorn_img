@@ -3,7 +3,7 @@
 Usage (from tools/):  OUT_DIR=./out python3 -I fact_template.py fact.json
 fact.json keys: (no number is shown; num only seeds the background) num, line1 (cyan), line2 (white), line3 (purple), body, highlight,
   benefits[3] (2-line labels, '\n' separated), bottom[4] ([icon, label]), scene
-  (euv|chip|wafer|mirror|bounce|whisker|float|wires|erase|lattice), scene_notes{...}, tagline (2 lines '\n'), file (output name)
+  (euv|chip|wafer|mirror|bounce|whisker|float|wires|erase|lattice|infrared), scene_notes{...}, tagline (2 lines '\n'), file (output name)
 """
 import sys, json, math, random
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
@@ -653,7 +653,46 @@ def scene_lattice(img, notes):
     callouts(img, notes, "Heat shakes a few electrons loose from their bonds.", "", "")
 
 
-SCENES = {"lattice": scene_lattice, "erase": scene_erase, "wires": scene_wires, "float": scene_float, "whisker": scene_whisker, "bounce": scene_bounce, "euv": scene_euv, "chip": scene_chip, "wafer": scene_wafer, "mirror": scene_mirror}
+def scene_infrared(img, notes):
+    """Silicon slab cross-section: visible light stops at the face, infrared goes through."""
+    cx, cy, r = CIRC
+    hx, hy = 250, 905
+    cone(img, hx + 50, hy)
+
+    def content(inner):
+        d = ImageDraw.Draw(inner)
+        for g in range(-8, 9):
+            d.line([(P(cx + g * 40), P(cy - r)), (P(cx + g * 40), P(cy + r))], fill=(30, 44, 90, 90), width=P(1))
+            d.line([(P(cx - r), P(cy + g * 40)), (P(cx + r), P(cy + g * 40))], fill=(30, 44, 90, 90), width=P(1))
+        d.rectangle([P(cx - 32), P(cy - 140), P(cx + 32), P(cy + 140)], fill=(100, 114, 150, 255),
+                    outline=(220, 230, 255, 255), width=P(3))
+        warm, ir = (255, 190, 90), (255, 90, 130)
+        f = F("Inter-SemiBold.otf", 22)
+        for y, col, end in ((cy - 55, warm, cx - 34), (cy + 55, ir, cx + 160)):
+            beam = Image.new("RGBA", inner.size, (0, 0, 0, 0))
+            ImageDraw.Draw(beam).line([(P(cx - r), P(y)), (P(end), P(y))], fill=col + (190,), width=P(18))
+            inner.alpha_composite(beam.filter(ImageFilter.GaussianBlur(P(7))))
+            d = ImageDraw.Draw(inner)
+            d.line([(P(cx - r), P(y)), (P(end), P(y))], fill=col + (255,), width=P(6))
+        d.polygon([(P(cx + 176), P(cy + 55)), (P(cx + 150), P(cy + 39)), (P(cx + 150), P(cy + 71))], fill=ir + (255,))
+        d.line([(P(cx - 34), P(cy - 78)), (P(cx - 34), P(cy - 32))], fill=WHITE + (255,), width=P(5))
+        d.text((P(cx - 165), P(cy - 100)), "Visible", font=f, fill=warm)
+        d.text((P(cx - 165), P(cy + 78)), "Infrared", font=f, fill=ir)
+        d.text((P(cx + 46), P(cy + 78)), "Passes", font=f, fill=WHITE)
+        d.text((P(cx - f.getlength("Silicon") / S / 2), P(cy + 150)), "Silicon", font=f, fill=WHITE)
+
+    circle_frame(img, content)
+    # hero: a polished wafer, mirror-grey to the eye
+    glow(img, hx, hy, 85, CYAN, 70)
+    d = ImageDraw.Draw(img)
+    d.ellipse([P(hx - 48), P(hy - 48), P(hx + 48), P(hy + 48)], fill=(135, 146, 172, 255), outline=WHITE, width=P(2))
+    d.ellipse([P(hx - 32), P(hy - 36), P(hx - 6), P(hy - 14)], fill=(235, 240, 250, 215))
+    note(img, 62, 1000, notes.get("hero", "Looks like a\ngrey mirror"), -4, 29, WHITE, "center")
+    arrow(img, [(185, 1010), (215, 985), (232, 958)], WHITE, 3)
+    callouts(img, notes, "Visible light is stopped at the surface. Infrared can go through.", "", "")
+
+
+SCENES = {"infrared": scene_infrared, "lattice": scene_lattice, "erase": scene_erase, "wires": scene_wires, "float": scene_float, "whisker": scene_whisker, "bounce": scene_bounce, "euv": scene_euv, "chip": scene_chip, "wafer": scene_wafer, "mirror": scene_mirror}
 
 
 def build(fact):

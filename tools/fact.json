@@ -1,20 +1,37 @@
 {
- "num": 95,
- "line1": "CANCER",
- "line2": "CAME FIRST.",
- "line3": "THEN CAME SPICE.",
- "body": "Before SPICE, Berkeley's circuit simulator was called CANCER: Computer Analysis of Nonlinear Circuits, Excluding Radiation. Rewritten so it could be shared freely, it became SPICE in 1973, the root of today's chip simulators.",
- "highlight": "Excluding Radiation",
- "benefits": ["UC BERKELEY\nCLASS PROJECT", "FREE TO\nSHARE CODE", "IEEE\nMILESTONE"],
- "bottom": [["chip", "CHIP\nDESIGN"], ["ai", "AI\nCHIPS"], ["phone", "PHONES"], ["laptop", "LAPTOPS"]],
- "scene": "chip",
+ "num": 96,
+ "line1": "SILICON",
+ "line2": "IS SEE-THROUGH.",
+ "line3": "IN INFRARED LIGHT.",
+ "body": "Your eyes see a grey mirror. But light beyond about 1.1 µm has too little energy to be absorbed across silicon's bandgap, so it can pass through. Engineers use it to see inside chips.",
+ "highlight": "about 1.1 µm",
+ "benefits": [
+  "CHIP BACKSIDE\nIMAGING",
+  "FAILURE\nANALYSIS",
+  "INFRARED\nWINDOWS"
+ ],
+ "bottom": [
+  [
+   "chip",
+   "CHIP\nDEBUG"
+  ],
+  [
+   "camera",
+   "IR\nOPTICS"
+  ],
+  [
+   "wave",
+   "SILICON\nPHOTONICS"
+  ],
+  [
+   "server",
+   "DATA\nCENTERS"
+  ]
+ ],
+ "scene": "infrared",
  "scene_notes": {
-  "caption": "SPICE: Simulation Program with Integrated Circuit Emphasis.",
-  "flash": "First described in an\nApril 1973 Berkeley report",
-  "hero": "Chips are\nsimulated first",
-  "scale": "SPICE, 1973",
-  "scale_bg": true
+  "flash": "Silicon's bandgap:\n1.12 eV at 300 K"
  },
- "tagline": "SIMULATE FIRST.\nTHEN BUILD.",
- "file": "fact_spice_was_cancer.png"
+ "tagline": "OPAQUE TO YOU.\nCLEAR TO INFRARED.",
+ "file": "fact_silicon_infrared_window.png"
 }
