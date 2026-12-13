@@ -3,7 +3,7 @@
 Usage (from tools/):  OUT_DIR=./out python3 -I fact_template.py fact.json
 fact.json keys: (no number is shown; num only seeds the background) num, line1 (cyan), line2 (white), line3 (purple), body, highlight,
   benefits[3] (2-line labels, '\n' separated), bottom[4] ([icon, label]), scene
-  (euv|chip|wafer|mirror|bounce|whisker|float|wires|erase|lattice|infrared), scene_notes{...}, tagline (2 lines '\n'), file (output name)
+  (euv|chip|wafer|mirror|bounce|whisker|float|wires|erase|lattice|infrared|yellow), scene_notes{...}, tagline (2 lines '\n'), file (output name)
 """
 import sys, json, math, random
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
@@ -692,7 +692,61 @@ def scene_infrared(img, notes):
     callouts(img, notes, "Visible light is stopped at the surface. Infrared can go through.", "", "")
 
 
-SCENES = {"infrared": scene_infrared, "lattice": scene_lattice, "erase": scene_erase, "wires": scene_wires, "float": scene_float, "whisker": scene_whisker, "bounce": scene_bounce, "euv": scene_euv, "chip": scene_chip, "wafer": scene_wafer, "mirror": scene_mirror}
+def scene_yellow(img, notes):
+    """Visible spectrum with everything below 500 nm blocked by the litho-room filter."""
+    cx, cy, r = CIRC
+    hx, hy = 250, 905
+    cone(img, hx + 50, hy)
+
+    def content(inner):
+        d = ImageDraw.Draw(inner)
+        for g in range(-8, 9):
+            d.line([(P(cx + g * 40), P(cy - r)), (P(cx + g * 40), P(cy + r))], fill=(30, 44, 90, 90), width=P(1))
+            d.line([(P(cx - r), P(cy + g * 40)), (P(cx + r), P(cy + g * 40))], fill=(30, 44, 90, 90), width=P(1))
+        x0, x1, top, bot = cx - 162, cx + 162, cy - 40, cy + 40
+        stops = ((400, (125, 60, 220)), (450, (40, 80, 255)), (500, (0, 210, 190)), (540, (90, 220, 60)),
+                 (580, (255, 225, 40)), (620, (255, 140, 30)), (700, (210, 30, 40)))
+        xof = lambda nm: x0 + (nm - 400) / 300 * (x1 - x0)
+        for px in range(P(x0), P(x1)):
+            nm = 400 + (px / S - x0) / (x1 - x0) * 300
+            for (a, ca), (b, cb) in zip(stops, stops[1:]):
+                if a <= nm <= b:
+                    t = (nm - a) / (b - a)
+                    col = tuple(int(u + (v - u) * t) for u, v in zip(ca, cb))
+                    d.line([(px, P(top)), (px, P(bot))], fill=col + (255,))
+                    break
+        cut = xof(500)
+        shade = Image.new("RGBA", inner.size, (0, 0, 0, 0))
+        ImageDraw.Draw(shade).rectangle([P(x0), P(top), P(cut), P(bot)], fill=(6, 10, 28, 185))
+        inner.alpha_composite(shade)
+        d = ImageDraw.Draw(inner)
+        for k in range(int(x0), int(cut) - 30, 22):
+            d.line([(P(k), P(bot)), (P(k + 30), P(top))], fill=(170, 185, 225, 170), width=P(2))
+        d.line([(P(cut), P(top - 26)), (P(cut), P(bot + 26))], fill=WHITE + (255,), width=P(4))
+        f = F("Inter-SemiBold.otf", 22)
+        small = F("Inter-Medium.otf", 18)
+        for t, x, yy, fo, col in (("Blocked", (x0 + cut) / 2, cy - 76, f, WHITE),
+                                  ("Passes", (cut + x1) / 2, cy - 76, f, (255, 225, 90)),
+                                  ("400", x0 + 14, bot + 14, small, MUTED),
+                                  ("500 nm", cut, bot + 34, f, WHITE),
+                                  ("700", x1 - 14, bot + 14, small, MUTED),
+                                  ("UV + blue", (x0 + cut) / 2, cy - 132, small, (190, 160, 255)),
+                                  ("Visible light (nm)", cx, cy + 128, small, (200, 215, 245))):
+            tw = fo.getlength(t) / S
+            d.text((P(x - tw / 2), P(yy)), t, font=fo, fill=col)
+
+    circle_frame(img, content)
+    # hero: a resist-coated wafer under a warm lamp glow
+    glow(img, hx, hy, 95, (255, 200, 60), 110)
+    d = ImageDraw.Draw(img)
+    d.ellipse([P(hx - 48), P(hy - 48), P(hx + 48), P(hy + 48)], fill=(190, 120, 70, 255), outline=(255, 225, 120), width=P(3))
+    d.ellipse([P(hx - 32), P(hy - 36), P(hx - 6), P(hy - 14)], fill=(255, 235, 190, 215))
+    note(img, 62, 1000, notes.get("hero", "A wafer coated\nin photoresist"), -4, 29, WHITE, "center")
+    arrow(img, [(185, 1010), (215, 985), (232, 958)], WHITE, 3)
+    callouts(img, notes, "The room filter removes the colours the resist can feel.", "", "")
+
+
+SCENES = {"yellow": scene_yellow, "infrared": scene_infrared, "lattice": scene_lattice, "erase": scene_erase, "wires": scene_wires, "float": scene_float, "whisker": scene_whisker, "bounce": scene_bounce, "euv": scene_euv, "chip": scene_chip, "wafer": scene_wafer, "mirror": scene_mirror}
 
 
 def build(fact):
