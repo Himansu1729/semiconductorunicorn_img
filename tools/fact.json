@@ -1,37 +1,19 @@
 {
- "num": 96,
- "line1": "SILICON",
- "line2": "IS SEE-THROUGH.",
- "line3": "IN INFRARED LIGHT.",
- "body": "Your eyes see a grey mirror. But light beyond about 1.1 µm has too little energy to be absorbed across silicon's bandgap, so it can pass through. Engineers use it to see inside chips.",
- "highlight": "about 1.1 µm",
- "benefits": [
-  "CHIP BACKSIDE\nIMAGING",
-  "FAILURE\nANALYSIS",
-  "INFRARED\nWINDOWS"
- ],
- "bottom": [
-  [
-   "chip",
-   "CHIP\nDEBUG"
-  ],
-  [
-   "camera",
-   "IR\nOPTICS"
-  ],
-  [
-   "wave",
-   "SILICON\nPHOTONICS"
-  ],
-  [
-   "server",
-   "DATA\nCENTERS"
-  ]
- ],
- "scene": "infrared",
+ "num": 97,
+ "line1": "200 MHz.",
+ "line2": "ON MARS.",
+ "line3": "THE ROVER'S MAIN CPU.",
+ "body": "NASA's Perseverance rover runs on a radiation-hardened BAE RAD750, based on the PowerPC 750 design used in the 1998 iMac. In space, surviving matters more than speed.",
+ "highlight": "radiation-hardened",
+ "benefits": ["RADIATION\nHARDENED", "SPARE\nCOMPUTER", "SPACE-PROVEN\nPROCESSOR"],
+ "bottom": [["chip", "SPACE\nCHIPS"], ["camera", "ROVER\nCAMERAS"], ["server", "FLIGHT\nCOMPUTERS"], ["wave", "DEEP\nSPACE"]],
+ "scene": "chip",
  "scene_notes": {
-  "flash": "Silicon's bandgap:\n1.12 eV at 300 K"
+  "caption": "Its maker rates the rad-hard chip for 1 Mrad of total radiation dose.",
+  "hero": "A processor\nbuilt for space",
+  "flash": "A second, identical\ncomputer waits as backup",
+  "scale": ""
  },
- "tagline": "OPAQUE TO YOU.\nCLEAR TO INFRARED.",
- "file": "fact_silicon_infrared_window.png"
+ "tagline": "SLOWER CLOCK.\nTOUGHER CHIP.",
+ "file": "fact_mars_rover_rad750.png"
 }
