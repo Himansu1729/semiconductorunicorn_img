@@ -1,19 +1,19 @@
 {
- "num": 97,
- "line1": "200 MHz.",
- "line2": "ON MARS.",
- "line3": "THE ROVER'S MAIN CPU.",
- "body": "NASA's Perseverance rover runs on a radiation-hardened BAE RAD750, based on the PowerPC 750 design used in the 1998 iMac. In space, surviving matters more than speed.",
- "highlight": "radiation-hardened",
- "benefits": ["RADIATION\nHARDENED", "SPARE\nCOMPUTER", "SPACE-PROVEN\nPROCESSOR"],
- "bottom": [["chip", "SPACE\nCHIPS"], ["camera", "ROVER\nCAMERAS"], ["server", "FLIGHT\nCOMPUTERS"], ["wave", "DEEP\nSPACE"]],
+ "num": 98,
+ "line1": "100 V.",
+ "line2": "YOU FEEL 3,000.",
+ "line3": "CHIPS DIE FIRST.",
+ "body": "A static spark is usually felt only around 3,000 volts, yet many modern components can be damaged by 100 volts or less. Most ESD damage happens without you noticing.",
+ "highlight": "100 volts or less",
+ "benefits": ["INVISIBLE\nDAMAGE", "WRIST\nSTRAPS", "ESD-SAFE\nWORKSPACES"],
+ "bottom": [["chip", "CHIPS"], ["phone", "PHONES"], ["laptop", "LAPTOPS"], ["bolt", "STATIC\nSPARKS"]],
  "scene": "chip",
  "scene_notes": {
-  "caption": "Its maker rates the rad-hard chip for 1 Mrad of total radiation dose.",
-  "hero": "A processor\nbuilt for space",
-  "flash": "A second, identical\ncomputer waits as backup",
+  "caption": "Thin gate oxide is the weak spot: a tiny spark can break it.",
+  "hero": "A spark you\ncan't even feel",
+  "flash": "Wrist straps and ESD mats\nkeep fabs and labs safe",
   "scale": ""
  },
- "tagline": "SLOWER CLOCK.\nTOUGHER CHIP.",
- "file": "fact_mars_rover_rad750.png"
+ "tagline": "NO SHOCK FELT.\nCHIP STILL DAMAGED.",
+ "file": "fact_esd_100_volts.png"
 }
