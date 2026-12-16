@@ -1,19 +1,17 @@
 {
- "num": 98,
- "line1": "100 V.",
- "line2": "YOU FEEL 3,000.",
- "line3": "CHIPS DIE FIRST.",
- "body": "A static spark is usually felt only around 3,000 volts, yet many modern components can be damaged by 100 volts or less. Most ESD damage happens without you noticing.",
- "highlight": "100 volts or less",
- "benefits": ["INVISIBLE\nDAMAGE", "WRIST\nSTRAPS", "ESD-SAFE\nWORKSPACES"],
- "bottom": [["chip", "CHIPS"], ["phone", "PHONES"], ["laptop", "LAPTOPS"], ["bolt", "STATIC\nSPARKS"]],
- "scene": "chip",
+ "num": 99,
+ "line1": "F.F.",
+ "line2": "SIGNED IN SILICON.",
+ "line3": "ON EVERY INTEL 4004.",
+ "body": "Federico Faggin, who led the chip's design, put his initials into the layout. So every Intel 4004, the first commercial microprocessor, carried a tiny signature from 1971.",
+ "highlight": "tiny signature",
+ "benefits": ["CHIP\nHISTORY", "SILICON-GATE\nDESIGN", "FIRST\nMICROPROCESSOR"],
+ "bottom": [["chip", "CPUs"], ["laptop", "LAPTOPS"], ["phone", "PHONES"], ["server", "DATA\nCENTERS"]],
+ "scene": "die",
  "scene_notes": {
-  "caption": "Thin gate oxide is the weak spot: a tiny spark can break it.",
-  "hero": "A spark you\ncan't even feel",
-  "flash": "Wrist straps and ESD mats\nkeep fabs and labs safe",
-  "scale": ""
+  "caption": "Etched in one corner of the die: the designer's initials, F.F.",
+  "flash": "Like an artist signing\na painting, in silicon"
  },
- "tagline": "NO SHOCK FELT.\nCHIP STILL DAMAGED.",
- "file": "fact_esd_100_volts.png"
+ "tagline": "TINY SIGNATURE.\nBIG HISTORY.",
+ "file": "fact_4004_initials.png"
 }

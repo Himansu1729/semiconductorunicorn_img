@@ -3,7 +3,7 @@
 Usage (from tools/):  OUT_DIR=./out python3 -I fact_template.py fact.json
 fact.json keys: (no number is shown; num only seeds the background) num, line1 (cyan), line2 (white), line3 (purple), body, highlight,
   benefits[3] (2-line labels, '\n' separated), bottom[4] ([icon, label]), scene
-  (euv|chip|wafer|mirror|bounce|whisker|float|wires|erase|lattice|infrared|yellow), scene_notes{...}, tagline (2 lines '\n'), file (output name)
+  (euv|chip|wafer|mirror|bounce|whisker|float|wires|erase|lattice|infrared|yellow|die), scene_notes{...}, tagline (2 lines '\n'), file (output name)
 """
 import sys, json, math, random
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
@@ -746,7 +746,57 @@ def scene_yellow(img, notes):
     callouts(img, notes, "The room filter removes the colours the resist can feel.", "", "")
 
 
-SCENES = {"yellow": scene_yellow, "infrared": scene_infrared, "lattice": scene_lattice, "erase": scene_erase, "wires": scene_wires, "float": scene_float, "whisker": scene_whisker, "bounce": scene_bounce, "euv": scene_euv, "chip": scene_chip, "wafer": scene_wafer, "mirror": scene_mirror}
+def scene_die(img, notes):
+    """Stylised die layout with the designer's initials in one corner."""
+    cx, cy, r = CIRC
+    hx, hy = 250, 905
+    cone(img, hx + 50, hy)
+
+    def content(inner):
+        d = ImageDraw.Draw(inner)
+        x0, y0, x1, y1 = cx - 138, cy - 128, cx + 138, cy + 148
+        d.rectangle([P(x0), P(y0), P(x1), P(y1)], fill=(30, 40, 84, 255), outline=(220, 230, 255, 255), width=P(3))
+        for k in range(8):  # bond pads around the edge
+            t = x0 + 22 + k * 33
+            for px, py in ((t, y0 + 12), (t, y1 - 12), (x0 + 12, t), (x1 - 12, t)):
+                if not (px > cx + 20 and py > cy + 60):
+                    d.rectangle([P(px - 7), P(py - 7), P(px + 7), P(py + 7)], fill=(190, 204, 232, 255))
+        rnd = random.Random(4)
+        for bx0, by0, bx1, by1 in ((-112, -112, -8, -30), (4, -112, 112, -52), (-112, -18, -40, 112),
+                                   (-28, -18, 40, 46), (52, -40, 112, 46), (-28, 58, 24, 112)):
+            col = rnd.choice([CYAN, VIOLET, (90, 120, 230)])
+            d.rectangle([P(cx + bx0), P(cy + by0), P(cx + bx1), P(cy + by1)], fill=col + (55,), outline=col + (230,), width=P(2))
+            for yy in range(by0 + 8, by1 - 4, 9):
+                d.line([(P(cx + bx0 + 6), P(cy + yy)), (P(cx + bx1 - rnd.randint(6, 30)), P(cy + yy))], fill=col + (170,), width=P(2))
+        halo = Image.new("RGBA", inner.size, (0, 0, 0, 0))
+        ImageDraw.Draw(halo).ellipse([P(cx + 26), P(cy + 48), P(cx + 144), P(cy + 138)], fill=CYAN + (170,))
+        inner.alpha_composite(halo.filter(ImageFilter.GaussianBlur(P(18))))
+        d = ImageDraw.Draw(inner)
+        d.rounded_rectangle([P(cx + 38), P(cy + 64), P(cx + 130), P(cy + 124)], radius=P(8), fill=(6, 10, 28, 255), outline=WHITE + (255,), width=P(3))
+        f = F("Inter-ExtraBold.otf", 40)
+        d.text((P(cx + 84) - f.getlength("F.F.") / 2, P(cy + 70)), "F.F.", font=f, fill=WHITE)
+        f = F("Inter-SemiBold.otf", 20)
+        t = "Simplified die layout"
+        d.text((P(cx) - f.getlength(t) / 2, P(cy - 165)), t, font=f, fill=(200, 215, 245))
+
+    circle_frame(img, content)
+    # hero: a 16-pin dual in-line package
+    glow(img, hx, hy, 90, CYAN, 70)
+    d = ImageDraw.Draw(img)
+    for i in range(8):
+        for s in (-1, 1):
+            d.line([(P(hx + s * 30), P(hy - 49 + i * 14)), (P(hx + s * 50), P(hy - 49 + i * 14))], fill=(200, 212, 240), width=P(6))
+    rrect(img, (hx - 34, hy - 62, hx + 34, hy + 62), 8, fill=(24, 30, 60), alpha=255, outline=CYAN + (255,), width=3)
+    d = ImageDraw.Draw(img)
+    d.arc([P(hx - 10), P(hy - 71), P(hx + 10), P(hy - 51)], 0, 180, fill=CYAN, width=P(3))
+    f = F("Inter-Bold.otf", 22)
+    d.text((P(hx) - f.getlength("4004") / 2, P(hy - 14)), "4004", font=f, fill=WHITE)
+    note(img, 62, 1000, notes.get("hero", "Intel 4004,\nreleased 1971"), -4, 29, WHITE, "center")
+    arrow(img, [(185, 1010), (205, 995), (212, 970)], WHITE, 3)
+    callouts(img, notes, "The designer's initials sit in one corner of the chip.", "", "")
+
+
+SCENES = {"die": scene_die, "yellow": scene_yellow, "infrared": scene_infrared, "lattice": scene_lattice, "erase": scene_erase, "wires": scene_wires, "float": scene_float, "whisker": scene_whisker, "bounce": scene_bounce, "euv": scene_euv, "chip": scene_chip, "wafer": scene_wafer, "mirror": scene_mirror}
 
 
 def build(fact):
