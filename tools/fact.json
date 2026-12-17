@@ -1,17 +1,22 @@
 {
- "num": 99,
- "line1": "F.F.",
- "line2": "SIGNED IN SILICON.",
- "line3": "ON EVERY INTEL 4004.",
- "body": "Federico Faggin, who led the chip's design, put his initials into the layout. So every Intel 4004, the first commercial microprocessor, carried a tiny signature from 1971.",
- "highlight": "tiny signature",
- "benefits": ["CHIP\nHISTORY", "SILICON-GATE\nDESIGN", "FIRST\nMICROPROCESSOR"],
- "bottom": [["chip", "CPUs"], ["laptop", "LAPTOPS"], ["phone", "PHONES"], ["server", "DATA\nCENTERS"]],
- "scene": "die",
+ "num": 100,
+ "line1": "1893",
+ "line2": "METEOR CRYSTAL.",
+ "line3": "NOW IT POWERS EVs.",
+ "body": "Henri Moissan found tiny crystals in rock from an Arizona meteor crater and took them for diamonds. They were silicon carbide, the material now grown for power chips.",
+ "highlight": "silicon carbide",
+ "benefits": ["HIGH-VOLTAGE\nDEVICES", "EV POWER\nELECTRONICS", "NATURAL SiC\nIS VERY RARE"],
+ "bottom": [["battery", "EVs"], ["bolt", "CHARGERS"], ["wave", "SOLAR\nINVERTERS"], ["gauge", "MOTOR\nDRIVES"]],
+ "scene": "lattice",
  "scene_notes": {
-  "caption": "Etched in one corner of the die: the designer's initials, F.F.",
-  "flash": "Like an artist signing\na painting, in silicon"
+  "alt": ["Si", "C"],
+  "symbol": "SiC",
+  "hero": "A crystal of\nsilicon carbide",
+  "top": "1 silicon : 1 carbon",
+  "low": "Simplified lattice",
+  "caption": "Its mineral name is moissanite, in honor of its discoverer.",
+  "flash": "Today's chip-grade SiC\nis grown in furnaces"
  },
- "tagline": "TINY SIGNATURE.\nBIG HISTORY.",
- "file": "fact_4004_initials.png"
+ "tagline": "FOUND IN A CRATER.\nGROWN FOR CHIPS.",
+ "file": "fact_sic_meteor_crater.png"
 }

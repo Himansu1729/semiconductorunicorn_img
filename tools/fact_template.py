@@ -616,23 +616,31 @@ def scene_lattice(img, notes):
         for x, y in pos:
             for dx, dy in ((62, 0), (0, 62)):
                 d.line([(P(x), P(y)), (P(x + dx), P(y + dy))], fill=(70, 95, 175, 255), width=P(4))
+        alt = notes.get("alt")  # compound crystal: two alternating atom types, e.g. ("Si", "C")
         for x, y in pos:
             d.ellipse([P(x - 13), P(y - 13), P(x + 13), P(y + 13)], fill=(40, 52, 105, 255),
                       outline=(170, 190, 235, 255), width=P(3))
+        if alt:
+            af = F("Inter-Bold.otf", 18)
+            for x, y in pos:
+                k = ((x - cx) // 62 + (y - cy + 12) // 62) % 2
+                col = VIOLET if k else CYAN
+                d.ellipse([P(x - 19), P(y - 19), P(x + 19), P(y + 19)], fill=(14, 20, 46, 255), outline=col + (255,), width=P(3))
+                d.text((P(x) - af.getlength(alt[k]) / 2, P(y - 11)), alt[k], font=af, fill=WHITE)
         ex, ey = cx + 31, cy - 43
         heat = notes.get("heat")  # heat ripples instead of a free electron
         halo = Image.new("RGBA", inner.size, (0, 0, 0, 0))
-        ImageDraw.Draw(halo).ellipse([P(ex - 36), P(ey - 36), P(ex + 36), P(ey + 36)], fill=CYAN + (0 if heat else 200,))
+        ImageDraw.Draw(halo).ellipse([P(ex - 36), P(ey - 36), P(ex + 36), P(ey + 36)], fill=CYAN + (0 if heat or alt else 200,))
         inner.alpha_composite(halo.filter(ImageFilter.GaussianBlur(P(13))))
         d = ImageDraw.Draw(inner)
         if heat:
             for k in (-62, 0, 62):
                 wave = [(P(cx - 150 + i * 5), P(cy - 12 + k + 9 * math.sin(i * 0.55))) for i in range(61)]
                 d.line(wave, fill=VIOLET + (255,), width=P(4), joint="curve")
-        for k, a in (() if heat else ((3, 70), (2, 120), (1, 180))):
+        for k, a in (() if heat or alt else ((3, 70), (2, 120), (1, 180))):
             tx, ty = ex - k * 22, ey + k * 7
             d.ellipse([P(tx - 5), P(ty - 5), P(tx + 5), P(ty + 5)], fill=CYAN + (a,))
-        if not heat:
+        if not (heat or alt):
             d.ellipse([P(ex - 11), P(ey - 11), P(ex + 11), P(ey + 11)], fill=CYAN + (255,), outline=(255, 255, 255, 255), width=P(3))
         f = F("Inter-SemiBold.otf", 22)
         for t, yy, col in ((notes.get("top", "Free electron"), cy - 160, CYAN),
