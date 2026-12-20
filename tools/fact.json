@@ -1,22 +1,22 @@
 {
- "num": 100,
- "line1": "1893",
- "line2": "METEOR CRYSTAL.",
- "line3": "NOW IT POWERS EVs.",
- "body": "Henri Moissan found tiny crystals in rock from an Arizona meteor crater and took them for diamonds. They were silicon carbide, the material now grown for power chips.",
- "highlight": "silicon carbide",
- "benefits": ["HIGH-VOLTAGE\nDEVICES", "EV POWER\nELECTRONICS", "NATURAL SiC\nIS VERY RARE"],
- "bottom": [["battery", "EVs"], ["bolt", "CHARGERS"], ["wave", "SOLAR\nINVERTERS"], ["gauge", "MOTOR\nDRIVES"]],
+ "num": 217,
+ "line1": "4.7%",
+ "line2": "QUBIT NOISE.",
+ "line3": "PURIFIED TO <3 PPM",
+ "body": "About 4.7% of natural silicon is silicon-29, an isotope whose nuclear spin disturbs qubit electrons. Researchers purify silicon to under 3 parts per million of it to protect fragile quantum states.",
+ "highlight": "silicon-29",
+ "benefits": ["LONGER QUBIT\nCOHERENCE", "SPIN-QUBIT\nCHIPS", "SAME CRYSTAL\nAS CMOS"],
+ "bottom": [["chip", "SPIN QUBITS"], ["gauge", "COHERENCE"], ["wave", "NOISE"], ["server", "QUANTUM\nCOMPUTERS"]],
  "scene": "lattice",
  "scene_notes": {
-  "alt": ["Si", "C"],
-  "symbol": "SiC",
-  "hero": "A crystal of\nsilicon carbide",
-  "top": "1 silicon : 1 carbon",
+  "alt": ["28", "29"],
+  "symbol": "Si",
+  "hero": "Same element,\nextra neutron",
+  "top": "Si-29 has spin",
   "low": "Simplified lattice",
-  "caption": "Its mineral name is moissanite, in honor of its discoverer.",
-  "flash": "Today's chip-grade SiC\nis grown in furnaces"
+  "caption": "Natural silicon is about 92% silicon-28, which has no nuclear spin.",
+  "flash": "Enriched 28Si removes\nthe magnetic noise"
  },
- "tagline": "FOUND IN A CRATER.\nGROWN FOR CHIPS.",
- "file": "fact_sic_meteor_crater.png"
+ "tagline": "SAME ELEMENT.\nQUIETER QUBITS.",
+ "file": "fact_silicon28_qubits.png"
 }
