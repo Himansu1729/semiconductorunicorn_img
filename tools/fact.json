@@ -1,22 +1,19 @@
 {
- "num": 217,
- "line1": "4.7%",
- "line2": "QUBIT NOISE.",
- "line3": "PURIFIED TO <3 PPM",
- "body": "About 4.7% of natural silicon is silicon-29, an isotope whose nuclear spin disturbs qubit electrons. Researchers purify silicon to under 3 parts per million of it to protect fragile quantum states.",
- "highlight": "silicon-29",
- "benefits": ["LONGER QUBIT\nCOHERENCE", "SPIN-QUBIT\nCHIPS", "SAME CRYSTAL\nAS CMOS"],
- "bottom": [["chip", "SPIN QUBITS"], ["gauge", "COHERENCE"], ["wave", "NOISE"], ["server", "QUANTUM\nCOMPUTERS"]],
- "scene": "lattice",
+ "num": 311,
+ "line1": "$4",
+ "line2": "PER TRANSISTOR.",
+ "line3": "NOW: A BILLIONTH.",
+ "body": "In 1964 Robert Noyce estimated a small-volume transistor cost about $4, roughly $30 in today's money. Over the next 50 years the cost per transistor fell about a billion-fold.",
+ "highlight": "billion-fold",
+ "benefits": ["CHEAPER\nCOMPUTING", "BILLIONS ON\nONE CHIP", "SCALE DRIVES\nCOST DOWN"],
+ "bottom": [["chip", "CPUS"], ["phone", "PHONES"], ["ai", "AI CHIPS"], ["server", "DATA\nCENTERS"]],
+ "scene": "chip",
  "scene_notes": {
-  "alt": ["28", "29"],
-  "symbol": "Si",
-  "hero": "Same element,\nextra neutron",
-  "top": "Si-29 has spin",
-  "low": "Simplified lattice",
-  "caption": "Natural silicon is about 92% silicon-28, which has no nuclear spin.",
-  "flash": "Enriched 28Si removes\nthe magnetic noise"
+  "caption": "About $4 in 1964, around $30 in today's dollars.",
+  "hero": "One chip now holds\nbillions of them",
+  "flash": "Cost per transistor:\n~$30 then, a billionth of that now",
+  "scale": ""
  },
- "tagline": "SAME ELEMENT.\nQUIETER QUBITS.",
- "file": "fact_silicon28_qubits.png"
+ "tagline": "ONCE A LUXURY.\nNOW BY THE BILLION.",
+ "file": "fact_transistor_price_billionfold.png"
 }
