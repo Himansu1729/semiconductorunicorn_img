@@ -1,19 +1,19 @@
 {
- "num": 311,
- "line1": "$4",
- "line2": "PER TRANSISTOR.",
- "line3": "NOW: A BILLIONTH.",
- "body": "In 1964 Robert Noyce estimated a small-volume transistor cost about $4, roughly $30 in today's money. Over the next 50 years the cost per transistor fell about a billion-fold.",
- "highlight": "billion-fold",
- "benefits": ["CHEAPER\nCOMPUTING", "BILLIONS ON\nONE CHIP", "SCALE DRIVES\nCOST DOWN"],
- "bottom": [["chip", "CPUS"], ["phone", "PHONES"], ["ai", "AI CHIPS"], ["server", "DATA\nCENTERS"]],
+ "num": 347,
+ "line1": "1978",
+ "line2": "THE PACKAGE",
+ "line3": "SLIGHTLY RADIOACTIVE.",
+ "body": "Intel's memory chips began flipping bits at random. Engineers traced it to trace uranium and thorium in the ceramic package, whose alpha particles hit the memory cells. The fix: ultra-clean, low-alpha materials.",
+ "highlight": "alpha particles",
+ "benefits": ["RELIABLE\nMEMORY", "PURER\nMATERIALS", "FEWER SOFT\nERRORS"],
+ "bottom": [["chip", "DRAM"], ["server", "SERVERS"], ["phone", "PHONES"], ["laptop", "LAPTOPS"]],
  "scene": "chip",
  "scene_notes": {
-  "caption": "About $4 in 1964, around $30 in today's dollars.",
-  "hero": "One chip now holds\nbillions of them",
-  "flash": "Cost per transistor:\n~$30 then, a billionth of that now",
+  "caption": "Ceramic package with trace uranium and thorium.",
+  "hero": "One alpha particle\ncan flip a stored bit",
+  "flash": "Traced by Intel\nengineers in 1978",
   "scale": ""
  },
- "tagline": "ONCE A LUXURY.\nNOW BY THE BILLION.",
- "file": "fact_transistor_price_billionfold.png"
+ "tagline": "TINY TRACES.\nBIG BIT FLIPS.",
+ "file": "fact_alpha_particle_package.png"
 }
