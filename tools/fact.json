@@ -1,19 +1,19 @@
 {
- "num": 347,
- "line1": "1978",
- "line2": "THE PACKAGE",
- "line3": "SLIGHTLY RADIOACTIVE.",
- "body": "Intel's memory chips began flipping bits at random. Engineers traced it to trace uranium and thorium in the ceramic package, whose alpha particles hit the memory cells. The fix: ultra-clean, low-alpha materials.",
- "highlight": "alpha particles",
- "benefits": ["RELIABLE\nMEMORY", "PURER\nMATERIALS", "FEWER SOFT\nERRORS"],
- "bottom": [["chip", "DRAM"], ["server", "SERVERS"], ["phone", "PHONES"], ["laptop", "LAPTOPS"]],
- "scene": "chip",
+ "num": 512,
+ "line1": "1959",
+ "line2": "THE OXIDE STAYS",
+ "line3": "FLAT AND PROTECTED.",
+ "body": "Jean Hoerni at Fairchild kept the silicon dioxide layer on the wafer instead of stripping it off. The oxide shields the delicate junctions, cutting leakage and letting a whole circuit be built from one flat side.",
+ "highlight": "silicon dioxide layer",
+ "benefits": ["LOWER\nLEAKAGE", "ONE-SIDED\nBUILD", "PLANAR\nICs"],
+ "bottom": [["chip", "CHIPS"], ["phone", "PHONES"], ["laptop", "LAPTOPS"], ["server", "SERVERS"]],
+ "scene": "wafer",
  "scene_notes": {
-  "caption": "Ceramic package with trace uranium and thorium.",
-  "hero": "One alpha particle\ncan flip a stored bit",
-  "flash": "Traced by Intel\nengineers in 1978",
+  "caption": "Oxide left on the wafer.",
+  "hero": "A wafer with a\nprotective oxide skin",
+  "flash": "Hoerni, Fairchild, 1959",
   "scale": ""
  },
- "tagline": "TINY TRACES.\nBIG BIT FLIPS.",
- "file": "fact_alpha_particle_package.png"
+ "tagline": "KEEP IT FLAT.\nKEEP IT CLEAN.",
+ "file": "fact_planar_oxide_1959.png"
 }
