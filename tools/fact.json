@@ -1,19 +1,40 @@
 {
- "num": 512,
- "line1": "1959",
- "line2": "THE OXIDE STAYS",
- "line3": "FLAT AND PROTECTED.",
- "body": "Jean Hoerni at Fairchild kept the silicon dioxide layer on the wafer instead of stripping it off. The oxide shields the delicate junctions, cutting leakage and letting a whole circuit be built from one flat side.",
- "highlight": "silicon dioxide layer",
- "benefits": ["LOWER\nLEAKAGE", "ONE-SIDED\nBUILD", "PLANAR\nICs"],
- "bottom": [["chip", "CHIPS"], ["phone", "PHONES"], ["laptop", "LAPTOPS"], ["server", "SERVERS"]],
+ "num": 733,
+ "line1": "1 in 10M",
+ "line2": "ATOMS IS ENOUGH",
+ "line3": "TO REWIRE SILICON.",
+ "body": "Silicon packs about 5 x 10^22 atoms in every cm3. Dope it with just 5 x 10^15 boron or phosphorus atoms, one per 10 million, and free carriers jump from about 10^10 to about 5 x 10^15 in each cm3, roughly 500,000x.",
+ "highlight": "one per 10 million",
+ "benefits": [
+  "TUNABLE\nCONDUCTION",
+  "n-TYPE AND\np-TYPE",
+  "EVERY\nTRANSISTOR"
+ ],
+ "bottom": [
+  [
+   "chip",
+   "CHIPS"
+  ],
+  [
+   "phone",
+   "PHONES"
+  ],
+  [
+   "laptop",
+   "LAPTOPS"
+  ],
+  [
+   "server",
+   "SERVERS"
+  ]
+ ],
  "scene": "wafer",
  "scene_notes": {
-  "caption": "Oxide left on the wafer.",
-  "hero": "A wafer with a\nprotective oxide skin",
-  "flash": "Hoerni, Fairchild, 1959",
+  "caption": "Dopants: a pinch of impurity.",
+  "hero": "1 foreign atom in\n10 million silicon atoms",
+  "flash": "~500,000x more carriers",
   "scale": ""
  },
- "tagline": "KEEP IT FLAT.\nKEEP IT CLEAN.",
- "file": "fact_planar_oxide_1959.png"
+ "tagline": "TINY IMPURITY.\nHUGE EFFECT.",
+ "file": "fact_doping_one_in_ten_million.png"
 }
