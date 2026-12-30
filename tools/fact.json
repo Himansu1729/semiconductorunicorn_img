@@ -1,40 +1,14 @@
 {
- "num": 733,
- "line1": "1 in 10M",
- "line2": "ATOMS IS ENOUGH",
- "line3": "TO REWIRE SILICON.",
- "body": "Silicon packs about 5 x 10^22 atoms in every cm3. Dope it with just 5 x 10^15 boron or phosphorus atoms, one per 10 million, and free carriers jump from about 10^10 to about 5 x 10^15 in each cm3, roughly 500,000x.",
- "highlight": "one per 10 million",
- "benefits": [
-  "TUNABLE\nCONDUCTION",
-  "n-TYPE AND\np-TYPE",
-  "EVERY\nTRANSISTOR"
- ],
- "bottom": [
-  [
-   "chip",
-   "CHIPS"
-  ],
-  [
-   "phone",
-   "PHONES"
-  ],
-  [
-   "laptop",
-   "LAPTOPS"
-  ],
-  [
-   "server",
-   "SERVERS"
-  ]
- ],
+ "num": 745,
+ "line1": "2.25x",
+ "line2": "THE AREA.",
+ "line3": "BUT 450 MM STALLED.",
+ "body": "A 450 mm wafer is only 1.5x wider than today's 300 mm one, yet it holds 2.25x the area. Chipmakers planned it for the 2010s, but tool costs and shaky economics stalled it, so 300 mm remains the standard.",
+ "highlight": "1.5x wider",
+ "benefits": ["MORE DIES\nPER WAFER", "BIGGER\nTOOLS", "HUGE FAB\nCOSTS"],
+ "bottom": [["chip","CHIPS"],["phone","PHONES"],["laptop","LAPTOPS"],["server","SERVERS"]],
  "scene": "wafer",
- "scene_notes": {
-  "caption": "Dopants: a pinch of impurity.",
-  "hero": "1 foreign atom in\n10 million silicon atoms",
-  "flash": "~500,000x more carriers",
-  "scale": ""
- },
- "tagline": "TINY IMPURITY.\nHUGE EFFECT.",
- "file": "fact_doping_one_in_ten_million.png"
+ "scene_notes": {"caption": "300 mm to 450 mm wafer.", "hero": "1.5x width =\n2.25x area", "flash": "300 mm is the standard", "scale": ""},
+ "tagline": "BIGGER WAFER.\nBIGGER BET.",
+ "file": "fact_wafer_450mm_area.png"
 }
