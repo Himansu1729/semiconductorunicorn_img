@@ -1,14 +1,14 @@
 {
- "num": 745,
- "line1": "2.25x",
- "line2": "THE AREA.",
- "line3": "BUT 450 MM STALLED.",
- "body": "A 450 mm wafer is only 1.5x wider than today's 300 mm one, yet it holds 2.25x the area. Chipmakers planned it for the 2010s, but tool costs and shaky economics stalled it, so 300 mm remains the standard.",
- "highlight": "1.5x wider",
- "benefits": ["MORE DIES\nPER WAFER", "BIGGER\nTOOLS", "HUGE FAB\nCOSTS"],
- "bottom": [["chip","CHIPS"],["phone","PHONES"],["laptop","LAPTOPS"],["server","SERVERS"]],
- "scene": "wafer",
- "scene_notes": {"caption": "300 mm to 450 mm wafer.", "hero": "1.5x width =\n2.25x area", "flash": "300 mm is the standard", "scale": ""},
- "tagline": "BIGGER WAFER.\nBIGGER BET.",
- "file": "fact_wafer_450mm_area.png"
+ "num": 812,
+ "line1": "4x",
+ "line2": "THE LOGIC.",
+ "line3": "FOR JUST 2x SPEED.",
+ "body": "Pollack's rule says single-core performance grows roughly with the square root of core logic. Double the logic and you get only about 1.4x the speed, so doubling performance takes about four times the logic.",
+ "highlight": "square root",
+ "benefits": ["MORE\nCORES", "LOWER\nPOWER", "BETTER\nEFFICIENCY"],
+ "bottom": [["chip","CPUS"],["server","SERVERS"],["laptop","LAPTOPS"],["phone","PHONES"]],
+ "scene": "chip",
+ "scene_notes": {"caption": "Pollack's rule.", "hero": "2x logic =\n1.4x speed", "flash": "sqrt(2) = 1.4", "scale": ""},
+ "tagline": "BIGGER CORES.\nSMALLER GAINS.",
+ "file": "fact_pollacks_rule.png"
 }
