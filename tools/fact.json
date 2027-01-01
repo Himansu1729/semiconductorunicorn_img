@@ -1,14 +1,14 @@
 {
- "num": 812,
- "line1": "4x",
- "line2": "THE LOGIC.",
- "line3": "FOR JUST 2x SPEED.",
- "body": "Pollack's rule says single-core performance grows roughly with the square root of core logic. Double the logic and you get only about 1.4x the speed, so doubling performance takes about four times the logic.",
- "highlight": "square root",
- "benefits": ["MORE\nCORES", "LOWER\nPOWER", "BETTER\nEFFICIENCY"],
- "bottom": [["chip","CPUS"],["server","SERVERS"],["laptop","LAPTOPS"],["phone","PHONES"]],
+ "num": 178,
+ "line1": "178",
+ "line2": "NANOTUBE FETS.",
+ "line3": "ONE REAL COMPUTER.",
+ "body": "In 2013, Stanford engineers built the first computer made entirely from carbon nanotubes. Its 178 transistors ran a simple operating system, multitasking counting and sorting, using instructions from the MIPS set.",
+ "highlight": "178 transistors",
+ "benefits": ["LOW\nPOWER", "BEYOND\nSILICON", "NEW\nMATERIALS"],
+ "bottom": [["chip","CHIPS"],["bolt","POWER"],["wave","SIGNALS"],["gauge","SPEED"]],
  "scene": "chip",
- "scene_notes": {"caption": "Pollack's rule.", "hero": "2x logic =\n1.4x speed", "flash": "sqrt(2) = 1.4", "scale": ""},
- "tagline": "BIGGER CORES.\nSMALLER GAINS.",
- "file": "fact_pollacks_rule.png"
+ "scene_notes": {"caption": "Stanford, 2013.", "hero": "178 CNT\ntransistors", "flash": "MIPS on carbon", "scale": ""},
+ "tagline": "CARBON TUBES.\nREAL COMPUTING.",
+ "file": "fact_carbon_nanotube_computer.png"
 }
