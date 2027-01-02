@@ -1,14 +1,14 @@
 {
- "num": 178,
- "line1": "178",
- "line2": "NANOTUBE FETS.",
- "line3": "ONE REAL COMPUTER.",
- "body": "In 2013, Stanford engineers built the first computer made entirely from carbon nanotubes. Its 178 transistors ran a simple operating system, multitasking counting and sorting, using instructions from the MIPS set.",
- "highlight": "178 transistors",
- "benefits": ["LOW\nPOWER", "BEYOND\nSILICON", "NEW\nMATERIALS"],
- "bottom": [["chip","CHIPS"],["bolt","POWER"],["wave","SIGNALS"],["gauge","SPEED"]],
- "scene": "chip",
- "scene_notes": {"caption": "Stanford, 2013.", "hero": "178 CNT\ntransistors", "flash": "MIPS on carbon", "scale": ""},
- "tagline": "CARBON TUBES.\nREAL COMPUTING.",
- "file": "fact_carbon_nanotube_computer.png"
+ "num": 543,
+ "line1": "0.543 nm",
+ "line2": "ONE SILICON CELL.",
+ "line3": "8 ATOMS INSIDE.",
+ "body": "Silicon's cubic unit cell is just 0.543 nanometres wide and holds 8 atoms. A single 1 micrometre wire on a chip therefore spans only about 1,800 of these repeating cells, so real devices are built from countable atoms.",
+ "highlight": "8 atoms",
+ "benefits": ["CRYSTAL\nORDER", "ATOMIC\nSCALE", "NO\nMARGIN"],
+ "bottom": [["chip","CHIPS"],["gauge","PRECISION"],["wave","LATTICE"],["bolt","DEVICES"]],
+ "scene": "wafer",
+ "scene_notes": {"caption": "Silicon lattice.", "hero": "0.543 nm\ncell", "flash": "8 atoms per cell", "scale": ""},
+ "tagline": "COUNT THE ATOMS.\nTHEN BUILD CHIPS.",
+ "file": "fact_silicon_unit_cell.png"
 }
